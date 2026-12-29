@@ -12,12 +12,18 @@ The site remains static on GitHub Pages. Supabase handles email/password account
 
 ## 2. Deploy Jarvis
 
-Install the Supabase CLI, authenticate, link this repository to the project, and deploy the function:
+### Deploy from a phone with GitHub Actions
+
+1. In Supabase, create an access token under your account's **Access Tokens** page. Name it `NX_TOKEN` if you want; the token name is only a label.
+2. In GitHub, open this repository → **Settings → Secrets and variables → Actions → New repository secret**. Add the Supabase access token with the **Name** `NX_TOKEN`, then add the database password you chose when creating the project with the **Name** `SUPABASE_DB_PASSWORD`. Paste each value into its **Secret** field and save. Do not paste either value into chat or commit them to the repository. If the database password was lost, reset it in Supabase Database Settings first.
+3. Open the repository's **Actions** tab → **Deploy Jarvis to Supabase** → **Run workflow**. The workflow applies the database migration and deploys the function to the configured project.
+
+### Deploy from a computer terminal instead
 
 ```sh
 supabase login
 supabase link --project-ref YOUR_PROJECT_REF
-supabase db push
+supabase db push --password YOUR_DATABASE_PASSWORD --yes
 supabase functions deploy jarvis
 ```
 
