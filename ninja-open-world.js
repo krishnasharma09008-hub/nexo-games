@@ -76,6 +76,11 @@
         <label>Level XP <b>${xp}/500</b></label>
         <progress max="500" value="${xp}" style="width:100%;accent-color:#69dfff"></progress>
       </div>
+      <button type="button" id="nxo-castle-teleport" class="nxo-castle-teleport">
+        <span>🏰</span>
+        <div><b>RAJ MAHAL</b><small>Furnished royal throne hall, dining hall, bedroom, bath and balcony</small></div>
+        <strong>GO</strong>
+      </button>
       <div class="nxo-bundle-grid" aria-label="Distinct character bundles">
         <div class="nxo-bundle-card" data-bundle="spidy"><b>SPIDER NOIR</b><small>BLACK / WHITE</small></div>
         <div class="nxo-bundle-card" data-bundle="reaper"><b>HADAR VOID</b><small>VOID REAPER</small></div>
@@ -108,6 +113,18 @@
       }
       title.textContent = 'SPIDER NOIR EQUIPPED';
       setTimeout(() => { title.textContent = 'PLAYER PROFILE'; }, 1600);
+    });
+
+    body.querySelector('#nxo-castle-teleport').addEventListener('click', () => {
+      closeUtility();
+      const play = document.getElementById('play');
+      if (document.body.classList.contains('lob') && play) play.click();
+      window.setTimeout(() => {
+        if (window.__realm) {
+          window.__realm.teleport(-95, -60, 0, .18);
+          window.__realm.toast?.('Raj Mahal: Sabha, Raja-ka-kamra, Bhojan Kaksh, Snan Kaksh aur Balcony');
+        }
+      }, 80);
     });
   }
 
