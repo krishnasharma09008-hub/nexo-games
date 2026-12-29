@@ -75,7 +75,13 @@ function createGameCard(game, variant) {
   play.setAttribute('aria-label', `Play ${game.title} now`);
   play.append(make('span', '', '▶'), document.createTextNode(' PLAY NOW'));
   footer.append(category, play);
+  const download = make('a', 'game-download-link', 'DOWNLOAD ANDROID APK ↓');
+  download.href = `https://github.com/krishnasharma09008-hub/nexo-games/releases/latest/download/${encodeURIComponent(game.id)}.apk`;
+  download.setAttribute('aria-label', `Download the official Android APK for ${game.title}`);
+  download.target = '_blank';
+  download.rel = 'noopener noreferrer';
   body.append(eyebrow, title, description, footer);
+  body.append(download);
   card.append(artLink, body);
   return card;
 }

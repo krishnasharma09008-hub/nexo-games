@@ -1,0 +1,108 @@
+name: Build Android game APKs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'games.js'
+      - '*.html'
+      - '*.js'
+      - '*.css'
+      - 'assets/**'
+      - '*.png'
+      - '*.jpg'
+      - '*.webp'
+      - '*.mp3'
+      - '*.ogg'
+      - '*.wav'
+      - '*.glb'
+      - '*.gltf'
+      - '*.bin'
+      - '*.json'
+      - '*.wasm'
+      - 'scripts/**'
+      - 'android/**'
+      - '.github/workflows/android-apks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover-games:
+    runs-on: ubuntu-latest
+    outputs:
+      games: ${{ steps.discover.outputs.games }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: discover
+        run: node scripts/list-android-games.mjs
+
+  build-apk:
+    needs: discover-games
+    if: needs.discover-games.outputs.games != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJSON(needs.discover-games.outputs.games) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Stage game files
+        env:
+          GAME_FILE: ${{ matrix.game.file }}
+          GAME_ID: ${{ matrix.game.id }}
+          GAME_TITLE: ${{ matrix.game.title }}
+        run: node scripts/prepare-android-game.mjs
+      - name: Build installable APK
+        env:
+          GAME_ID: ${{ matrix.game.id }}
+          GAME_TITLE: ${{ matrix.game.title }}
+        run: |
+          gradle --no-daemon --stacktrace -p android assembleDebug \
+            -PgameId="$GAME_ID" \
+            -PgameTitle="$GAME_TITLE"
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/$GAME_ID.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexo-apk-${{ matrix.game.id }}
+          path: dist/${{ matrix.game.id }}.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-downloads:
+    needs: [discover-games, build-apk]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nexo-apk-*
+          path: dist
+          merge-multiple: true
+      - name: Publish APKs as a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          gh release create "android-$RUN_ID-$RUN_ATTEMPT" dist/*.apk \
+            --title "NEXO GAMES Android APKs (build $RUN_ID)" \
+            --notes "Official Android APK downloads for the games in the NEXO GAMES library. Install only APKs from this repository." \
+            --latest

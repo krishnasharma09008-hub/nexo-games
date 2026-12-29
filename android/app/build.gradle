@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application'
+}
+
+def gameId = providers.gradleProperty('gameId').getOrElse('nexo-game')
+def gameTitle = providers.gradleProperty('gameTitle').getOrElse('NEXO GAMES')
+def safeApplicationId = gameId.replaceAll('[^A-Za-z0-9]', '')
+
+android {
+    namespace 'com.nexogames.player'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.nexogames.${safeApplicationId}"
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+        resValue 'string', 'app_name', gameTitle
+    }
+}

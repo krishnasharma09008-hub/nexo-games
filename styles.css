@@ -518,6 +518,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 .play-link:hover { transform: translateY(-1px); background: linear-gradient(105deg, #853ce1, #5556d7); box-shadow: 0 0 18px rgba(161, 67, 241, .37); }
 .play-link span { font-size: .83rem; }
+.game-download-link { margin-top: 9px; color: #aeb1c8; font-size: .6rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+.game-download-link:hover { color: #c7a8ff; }
 .game-card--recent { display: grid; min-height: 126px; grid-template-columns: 150px 1fr; }
 .game-card--recent .game-card__art { min-height: 126px; }
 .game-card--recent .game-card__body { padding: 13px 15px; }
