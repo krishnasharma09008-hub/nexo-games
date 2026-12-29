@@ -1,38 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-  <title id="title">Ninja Clash</title>
-  <desc id="desc">A masked ninja leaps with a blade over a moonlit Japanese forest.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Ninja Clash — Never Give Up</title>
+  <desc id="desc">A lone samurai faces misty mountains and a Japanese castle beneath red maple leaves.</desc>
   <defs>
-    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#101536"/><stop offset=".6" stop-color="#34204e"/><stop offset="1" stop-color="#f06b39"/></linearGradient>
-    <linearGradient id="moon"><stop stop-color="#fff5c9"/><stop offset="1" stop-color="#ffad5c"/></linearGradient>
-    <linearGradient id="cloth" x2=".8" y2="1"><stop stop-color="#31335a"/><stop offset="1" stop-color="#101326"/></linearGradient>
-    <filter id="soft"><feGaussianBlur stdDeviation="11"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f2f1ed"/><stop offset=".55" stop-color="#d8dde0"/><stop offset="1" stop-color="#8b9aa0"/></linearGradient>
+    <linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#87969a"/><stop offset="1" stop-color="#4f5c60"/></linearGradient>
+    <linearGradient id="cloak" x2=".8" y2="1"><stop stop-color="#42464a"/><stop offset="1" stop-color="#111416"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#495052"/><stop offset="1" stop-color="#141819"/></linearGradient>
+    <radialGradient id="mist"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <g id="leaf" fill="#b10f1b">
+      <path d="M0 0c-9-5-13-13-10-19l7 5-2-12 8 8 5-13 3 14 12-6-7 12 12 2-14 6 1 11-9-7-8 9Z"/>
+      <path d="M0 0 7 15" fill="none" stroke="#79101a" stroke-width="1.5"/>
+    </g>
   </defs>
-  <rect width="1200" height="560" fill="url(#night)"/>
-  <circle cx="876" cy="163" r="95" fill="#ffc77d" opacity=".24" filter="url(#soft)"/>
-  <circle cx="876" cy="163" r="67" fill="url(#moon)"/>
-  <path d="M0 330 138 210l132 129 126-177 150 177 132-116 152 140 151-168 131 136 120-87v316H0Z" fill="#1c1c3e" opacity=".85"/>
-  <path d="M0 385 131 286l132 113 118-141 144 153 126-117 144 127 137-152 130 132 138-88v247H0Z" fill="#10162e"/>
-  <g fill="#0b1227">
-    <path d="M44 443 150 253l106 190Zm760 6 127-226 127 226Zm-250 20 85-156 85 156Z"/>
-    <path d="M149 253v-49h11v49m702-30v-45h12v45m-368 109v-40h10v40" fill="#29304f"/>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <path d="M0 270q190-88 355-12t342-5q211-70 503 22v135H0Z" fill="#fff" opacity=".28"/>
+  <path d="m0 425 115-115 82 68 128-157 106 133 124-119 104 127 119-123 106 116 127-148 107 124 82-74v253H0Z" fill="#899599" opacity=".58"/>
+  <path d="m244 378 81-157 44 66 62-4-83-99-93 109-66 44Zm334-12 102-141 51 79 46-8-97-128-127 174Zm310 22 107-152 48 69 44-1-82-117-144 178Z" fill="#e9ecea" opacity=".75"/>
+  <path d="m0 462 130-104 92 61 108-108 110 112 106-108 104 117 107-94 95 93 115-135 110 92 123-65v252H0Z" fill="url(#mountain)" opacity=".72"/>
+  <path d="M0 421q154-32 260 30t222 1q153-61 295 8t219-7q116-44 204 21v121H0Z" fill="url(#mist)" opacity=".75"/>
+  <path d="m0 506 160-74 128 53 130-69 129 61 115-53 121 77 129-48 109 40 179-66v248H0Z" fill="url(#ground)"/>
+  <g fill="#4a5353" opacity=".65">
+    <path d="M916 344h112v76H916z"/><path d="m902 344 70-35 70 35Z"/><path d="m916 324 56-31 56 31Z"/><path d="m931 306 41-24 41 24Z"/>
+    <path d="M936 420v-78h12v78m30-93v93h12v-93m29 93v-76h12v76"/>
+    <path d="M882 354h180v8H882zm18-21h144v7H900zm22-23h99v7h-99z"/>
   </g>
-  <path d="M0 460q240-34 444 15t401-4q188-42 355-1v90H0Z" fill="#0a1125"/>
-  <path d="M87 438q84-25 168 1m588-22q82-27 164 5" fill="none" stroke="#ff9254" stroke-width="5" opacity=".55"/>
+  <g fill="none" stroke="#f4f3ef" stroke-linecap="round" opacity=".5">
+    <path d="M36 383q183-42 321 14t278-12m-393 85q157-27 259 17m336-78q145-35 276 14" stroke-width="10"/>
+    <path d="M100 453q125-22 221 15m443-42q105-24 193 9" stroke-width="5"/>
+  </g>
+  <g fill="none" stroke="#171a19" stroke-linecap="round">
+    <path d="M1120 95q-149 37-267 112t-188 154" stroke-width="17"/>
+    <path d="M1081 122q-15 75-6 153m-87-115q-72 0-127-28m54 60q-6 62-44 108m155-130q45 21 91 15m-210 56q-64-10-94-48" stroke-width="8"/>
+    <path d="M1095 135q46-55 105-73m-128 113q65-41 128-32m-240 74q17-61 2-107" stroke-width="5"/>
+  </g>
+  <g opacity=".95">
+    <use href="#leaf" transform="translate(1010 100) rotate(-24) scale(1.7)"/>
+    <use href="#leaf" transform="translate(1060 72) rotate(21) scale(2.2)"/>
+    <use href="#leaf" transform="translate(1115 114) rotate(-12) scale(2)"/>
+    <use href="#leaf" transform="translate(1152 65) rotate(36) scale(2.6)"/>
+    <use href="#leaf" transform="translate(1084 167) rotate(17) scale(1.8)"/>
+    <use href="#leaf" transform="translate(1170 191) rotate(-35) scale(2.3)"/>
+    <use href="#leaf" transform="translate(1004 179) rotate(-8) scale(1.4)"/>
+    <use href="#leaf" transform="translate(932 122) rotate(30) scale(1.5)"/>
+  </g>
+  <g fill="none" stroke="#15191a" stroke-width="4" opacity=".9">
+    <path d="M22 615q112-42 222 0t199-6m-414 38q159-44 286 3t260-12m620-28q84-38 198 2m-166 35q104-30 173 7"/>
+  </g>
+  <g fill="#a9111c">
+    <use href="#leaf" transform="translate(86 579) rotate(-18) scale(1.15)"/>
+    <use href="#leaf" transform="translate(169 627) rotate(12) scale(1.45)"/>
+    <use href="#leaf" transform="translate(352 594) rotate(-8) scale(.9)"/>
+    <use href="#leaf" transform="translate(811 618) rotate(23) scale(1.2)"/>
+    <use href="#leaf" transform="translate(1090 570) rotate(-31) scale(1.5)"/>
+    <use href="#leaf" transform="translate(116 276) rotate(34) scale(.7)"/>
+    <use href="#leaf" transform="translate(746 309) rotate(-18) scale(.65)"/>
+    <use href="#leaf" transform="translate(842 252) rotate(22) scale(.8)"/>
+    <use href="#leaf" transform="translate(643 380) rotate(42) scale(.65)"/>
+    <use href="#leaf" transform="translate(1051 400) rotate(-28) scale(.8)"/>
+    <use href="#leaf" transform="translate(475 291) rotate(18) scale(.6)"/>
+    <use href="#leaf" transform="translate(206 185) rotate(-24) scale(.7)"/>
+    <use href="#leaf" transform="translate(71 111) rotate(21) scale(.75)"/>
+  </g>
   <g stroke-linejoin="round">
-    <path d="M426 194q60-58 134-28l38 25-42 47-95 11-45-25Z" fill="#151a34" stroke="#59628c" stroke-width="6"/>
-    <path d="m446 185 82-48 103 11-32 58-67 34-82-18Z" fill="url(#cloth)" stroke="#8790b3" stroke-width="6"/>
-    <path d="m468 160 50-37 51 9-27 41-53 21Z" fill="#9a3158" stroke="#ff8b67" stroke-width="5"/>
-    <path d="m489 164 47-15-17 20-28 7Z" fill="#f5f0d7"/>
-    <path d="m608 164 49-66 16 11-41 77Z" fill="#d9e8ef" stroke="#fff1d2" stroke-width="4"/>
-    <path d="m660 97 37-31-23 45Z" fill="#ffbf70"/>
-    <path d="m474 225-74 62-71-9-67 41 86 17 95-35 88-38Z" fill="#242a4a" stroke="#5d648a" stroke-width="6"/>
-    <path d="m577 228 79 32 41 69-26 20-60-52-77-14Z" fill="#282d50" stroke="#767da1" stroke-width="6"/>
-    <path d="m472 236-43 85-69 56 18 23 98-47 60-83Z" fill="#171c37" stroke="#656d95" stroke-width="6"/>
-    <path d="m655 313 68 45 80 13-3 20-106 4-91-39Z" fill="#171c37" stroke="#656d95" stroke-width="6"/>
-    <path d="m240 318 37-17 33 8-5 19-40 7Zm512 46 37-6 28 11-3 18-51 1Z" fill="#c8475d"/>
-    <path d="M350 217q88 73 222 10" fill="none" stroke="#f05569" stroke-width="11" opacity=".9"/>
-    <path d="M351 224q88 68 219 9" fill="none" stroke="#ffb267" stroke-width="3"/>
+    <path d="m252 230 51-16 45 14-22 19-75 3Z" fill="#171a1b"/>
+    <path d="m226 232 69-73 90 61-6 12-76-39-69 51Z" fill="#202425"/>
+    <path d="M245 238q39-27 83-8l37 32-19 66-56 77-86 89-58 10 54-91 19-70-1-66Z" fill="url(#cloak)"/>
+    <path d="m247 248-48 32-83 20-73 44 84-10 89-24 66-44Z" fill="#353a3b"/>
+    <path d="m282 244 21 4 22 62-36 19-30-50Z" fill="#101313"/>
+    <path d="m263 306-22 89 34 71-25 13-65-57 21-93Z" fill="#171b1c"/>
+    <path d="m303 309 30 55 65 71-18 17-92-55-41-74Z" fill="#202526"/>
+    <path d="m276 279-50 104m90-99 31 97" fill="none" stroke="#596062" stroke-width="7" opacity=".7"/>
+    <path d="m326 291 78 101" fill="none" stroke="#181b1c" stroke-width="13"/>
+    <path d="m398 383 19 23" fill="none" stroke="#d7d9d4" stroke-width="7"/>
+    <path d="m324 285 13-14 14 12-13 16Z" fill="#777d7c"/>
   </g>
-  <g fill="#ffc86f" opacity=".8"><circle cx="312" cy="184" r="4"/><circle cx="755" cy="239" r="5"/><circle cx="1007" cy="306" r="4"/><circle cx="873" cy="290" r="3"/><circle cx="205" cy="355" r="4"/></g>
-  <text x="55" y="516" fill="#fff3dc" font-family="system-ui,sans-serif" font-size="26" font-weight="800" letter-spacing="7">NINJA CLASH</text>
+  <rect width="1200" height="205" fill="url(#mist)" opacity=".38"/>
+  <text x="600" y="146" text-anchor="middle" fill="#151718" font-family="Arial,sans-serif" font-size="44" font-weight="600" letter-spacing="15">NEVER GIVE UP</text>
+  <text x="600" y="180" text-anchor="middle" fill="#25292a" font-family="Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="7">YOU ARE STRONGER THAN YOU THINK.</text>
 </svg>

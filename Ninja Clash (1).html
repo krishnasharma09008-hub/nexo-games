@@ -11,6 +11,8 @@ body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-c
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:start;pointer-events:none}
 .bar{width:150px;height:10px;background:#0008;margin-top:4px}.bar i{display:block;height:100%;width:100%;background:#ff4d5e}
+#bossbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);left:50%;transform:translateX(-50%);width:min(280px,70vw);text-align:center;text-shadow:0 2px 5px #000;pointer-events:none}
+#bossbar[hidden]{display:none}#bossbar .bar{width:100%;height:12px;border:1px solid #ffd36b;margin-top:3px}#bossbar .bar i{background:linear-gradient(90deg,#ff4d5e,#ffb22e)}
 button{font:inherit;color:#fff;background:#1b1030cc;border:2px solid #ffb22e;cursor:pointer;touch-action:none}
 .b{position:fixed;border-radius:50%;width:66px;height:66px}
 #atk{right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);width:86px;height:86px;border-color:#ff4d5e}
@@ -19,7 +21,8 @@ button{font:inherit;color:#fff;background:#1b1030cc;border:2px solid #ffb22e;cur
 #str{right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 134px)}
 #stick{position:fixed;width:110px;height:110px;margin:-55px;border-radius:50%;border:2px solid #fff6;pointer-events:none}
 #stick b{position:absolute;left:32px;top:32px;width:42px;height:42px;border-radius:50%;background:#fff6}
-#menu{position:fixed;z-index:3;inset:0;display:flex;overflow:auto;background:#10081acc;padding:20px 16px}
+#menu{position:fixed;z-index:3;inset:0;display:flex;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#10081acc;padding:20px 16px}
+#menu button{touch-action:pan-y}
 .box{margin:auto;text-align:center;max-width:360px;line-height:1.6}
 h1{font-size:48px;margin:0;color:#ffb22e;line-height:1.1}
 #go{font-size:20px;padding:12px 38px;background:#ff4d5e;border:0}
@@ -33,11 +36,12 @@ h1{font-size:48px;margin:0;color:#ffb22e;line-height:1.1}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.tabs button{padding:9px 2px}.tabs button[aria-selected=true]{background:#ffb22e;color:#1b1030}
 .box{width:100%}#coins{color:#ffd23a;font-size:18px}.set{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;text-align:left}.set button{min-width:90px;padding:7px}.set input{width:150px}
 #quit{margin-top:8px;padding:7px 14px}#timer{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:14px;pointer-events:none;font-size:18px}
-.inmenu .hud,.inmenu .b,.inmenu #map,.inmenu #pz,.inmenu #timer,.inmenu #msg{visibility:hidden}
+.inmenu .hud,.inmenu .b,.inmenu #map,.inmenu #pz,.inmenu #timer,.inmenu #msg,.inmenu #bossbar{visibility:hidden}
 #msg{position:fixed;top:20%;width:100%;text-align:center;font-size:28px;pointer-events:none;text-shadow:0 2px 8px #000}
 </style>
 <canvas id="c"></canvas>
 <div class="hud"><div>HEALTH<div class="bar"><i id="hp"></i></div></div><div id="info" style="text-align:right;margin-right:52px"></div></div>
+<div id="bossbar" hidden><span id="bossname">BOSS</span><div class="bar"><i id="bosshp"></i></div></div>
 <button id="pz" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;width:40px;height:40px">II</button>
 <canvas id="map" width="512" height="512" aria-label="Game map"></canvas>
 <div id="msg"></div><div id="stick" hidden><b></b></div>
@@ -1216,7 +1220,7 @@ const drop=f=>{sc.remove(f.g);f.mats.forEach(m=>m.dispose())};
 const fighter=(model,x,z,hp)=>({...model,x,z,y:ground(x,z),vy:0,a:0,hp,max:hp,atk:0,cd:0,hurt:0,kx:0,kz:0,walk:0,air:false});
 function say(t){$('msg').textContent=t;msgT=1.6}
 function spawnCamp(c){camps[c]=1;const [cx,cz]=CAMPS[c],boss=L%5===0&&c===CAMPS.length-1;say(boss?'BOSS CAMP!':'CAMP '+(c+1));
-const n=boss?1:Math.min(8,2+(L/14|0));for(let i=0;i<n;i++){const a=i/n*6.283,x=cx+Math.cos(a)*4,z=cz+Math.sin(a)*4;
+const n=boss?1:Math.min(12,3+((L-1)/10|0));for(let i=0;i<n;i++){const a=i/n*6.283,x=cx+Math.cos(a)*4,z=cz+Math.sin(a)*4;
 const f=fighter(boss?ninja(0x2a0d12,0xffb22e,1.7):ninja(0x6d1f2c,0x222222),x,z,boss?Math.round(16+L*1.4):3+((L-1)/7|0));f.boss=boss;f.cd=R(2,1);f.think=R(.4);f.to=null;f.camp=c;foes.push(f)}}
 /* level = location + camp layout; same level always gives the same layout */
 function loadLevel(n){mode='story';L=n;TH=THEMES[(n-1)%10];let seed=n*9973;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -1229,13 +1233,18 @@ $('lvn').textContent=`Level ${n}/100 · ${TH[0]}`;$('prv').disabled=n<=1;$('nxt'
 function start(){loadLevel(L);say(`LEVEL ${L} · ${TH[0]}`)}
 /* events */
 let mode='story',evT=0,evN=0,got=0;
-function enemy(x,z,boss,hp){const f=fighter(boss?ninja(0x2a0d12,0xffb22e,1.7):ninja(0x6d1f2c,0x222222),x,z,hp);f.boss=boss;f.cd=R(2,1);f.think=R(.4);f.to=null;f.camp=-1;foes.push(f)}
-const EVENTS={survival:['Survival','Lehar par lehar. Har lehar ₹40 × number'],boss:['Boss Rush','Ek ke baad ek boss. Har boss ₹250'],hunt:['Khazana Race','90 second me 30 gole. Har gola ₹20']};
-function eventWave(){evN++;if(mode==='boss'){say('BOSS '+evN);enemy(0,-10,true,Math.round(10+L+evN*6))}else{say('LEHAR '+evN);const n=Math.min(10,2+evN);for(let i=0;i<n;i++){const a=i/n*6.283;enemy(Math.cos(a)*13,Math.sin(a)*13,false,3+((L-1)/7|0)+(evN/4|0))}}}
-function startEvent(m){loadLevel(L);mode=m;camps=CAMPS.map(()=>2);campFx.forEach(b=>b.visible=false);evN=0;got=0;evT=90;
+function enemy(x,z,boss,hp,variant=0){const palette=[[0x2a0d12,0xffb22e],[0x101b35,0x41d9ff],[0x2b1238,0xff5dba]],colors=palette[variant%palette.length],f=fighter(boss?ninja(colors[0],colors[1],1.7):ninja(0x6d1f2c,0x222222),x,z,hp);f.boss=boss;f.cd=R(2,1);f.think=R(.4);f.to=null;f.camp=-1;foes.push(f);return f}
+const EVENTS={survival:['Survival','Lehar par lehar. Har lehar ₹40 × number'],boss:['Boss Fight','3 alag bosses se ek ke baad ek ladho'],hunt:['Khazana Race','90 second me 30 gole. Har gola ₹20'],br:['Battle Royale','Solo arena: 12 bots ko harao aur jeeto'],squad:['Clash Squad','4 dushman ki 3 rounds wali squad fight'],training:['Training','Practice karo — dushman tumhe nuksaan nahi pahunchayenge']};
+function eventWave(){evN++;
+if(mode==='boss'){const title=['BOSS: AGNI','BOSS: NEEL','BOSS: CHHAYA'][evN-1]||'BOSS',f=enemy(0,-10,true,Math.round(20+L*.5+evN*8),evN-1);f.title=title;say(title)}
+else if(mode==='br'){say('BATTLE ROYALE · LAST NINJA');for(let i=0;i<12;i++){const a=i/12*6.283+R(.25,-.25),r=18+i%3*3;enemy(Math.cos(a)*r,Math.sin(a)*r,false,5+((L-1)/16|0))}}
+else if(mode==='squad'){say('ROUND '+evN+' · SQUAD');const n=4;for(let i=0;i<n;i++){const a=i/n*6.283;enemy(Math.cos(a)*10,Math.sin(a)*10,false,4+((L-1)/18|0)+evN)}}
+else if(mode==='training'){say('TRAINING · PRACTICE');for(let i=0;i<3;i++){const a=i/3*6.283,f=enemy(Math.cos(a)*8,Math.sin(a)*8,false,3);f.training=true}}
+else{say('LEHAR '+evN);const n=Math.min(10,2+evN);for(let i=0;i<n;i++){const a=i/n*6.283;enemy(Math.cos(a)*13,Math.sin(a)*13,false,3+((L-1)/7|0)+(evN/4|0))}}}
+function startEvent(m){loadLevel(L);mode=m;camps=CAMPS.map(()=>2);campFx.forEach(b=>b.visible=false);evN=0;got=0;evT=m==='training'?0:90;
 if(m==='hunt'){orbs.forEach(o=>{const a=R(6.283),r=R(55,18),x=Math.cos(a)*r,z=Math.sin(a)*r;o.position.set(x,ground(x,z)+1,z)});say('GOLE DHOONDO!')}else{orbs.forEach(o=>sc.remove(o));orbs=[];eventWave()}
 play()}
-function endEvent(title){run=false;over=true;const n=EVENTS[mode][0];loadLevel(L);fresh=true;$('txt').innerHTML=`<b>${n}: ${title}</b>`;openMenu('play')}
+function endEvent(title){run=false;over=true;const n=EVENTS[mode][0];loadLevel(L);fresh=true;$('go').textContent='FIGHT';$('txt').innerHTML=`<b>${n}: ${title}</b>`;openMenu('play')}
 /* daily gift and challenge */
 function daily(){const d=new Date().toDateString();if(!bank.d||bank.d.date!==d){const y=new Date(Date.now()-864e5).toDateString();bank.d={date:d,kills:0,gift:false,claim:false,streak:bank.d&&bank.d.date===y&&bank.d.gift?bank.d.streak:0};save()}return bank.d}
 function card(el,label,sub,right,off,act){const b=document.createElement('button');b.className='it';b.disabled=off;b.innerHTML=`<span>${label}<br><small>${sub}</small></span><span>${right}</span>`;b.onclick=act;el.appendChild(b)}
@@ -1319,7 +1328,8 @@ for(const f of foes){const d=Math.hypot(f.x-P.x,f.z-P.z),da=Math.atan2(f.x-P.x,f
 chip(P.x+Math.sin(P.a)*1.3,P.y+1,P.z+Math.cos(P.a)*1.3,big?1.5:.9)}
 phys(P,dt);
 for(const f of foes){f.hurt-=dt;f.cd-=dt;f.think-=dt;const dx=P.x-f.x,dz=P.z-f.z,d=Math.hypot(dx,dz),reach=f.boss?2.6:1.6;let mov=false;
-if(f.atk>0){f.atk-=dt;if(f.atk<.15&&!f.hit){f.hit=true;if(d<reach+.5&&Math.abs(P.y-f.y)<1.5&&P.inv<=0){P.hp-=(6+L*.16)*(f.boss?2:1);P.hurt=.2;P.inv=.5;P.kx=dx/d*9;P.kz=dz/d*9;shake=.35;burst(P.x,P.y+1.2,P.z,0xff4d5e,12);snd(100,.25,.12,'sawtooth')}}}
+if(f.training){f.atk=0;if(d>2){const a=Math.atan2(dx,dz);f.a=a;move(f,Math.sin(a)*2*dt,Math.cos(a)*2*dt);mov=true}else f.a=Math.atan2(dx,dz)}
+else if(f.atk>0){f.atk-=dt;if(f.atk<.15&&!f.hit){f.hit=true;if(d<reach+.5&&Math.abs(P.y-f.y)<1.5&&P.inv<=0){P.hp-=(6+L*.16)*(f.boss?2:1);P.hurt=.2;P.inv=.5;P.kx=dx/d*9;P.kz=dz/d*9;shake=.35;burst(P.x,P.y+1.2,P.z,0xff4d5e,12);snd(100,.25,.12,'sawtooth')}}}
 else if(f.hurt<=0){
 if(d<reach){f.a=Math.atan2(dx,dz);if(f.cd<=0){f.atk=.55;f.hit=false;f.cd=(f.boss?1.2:R(2.2,1.3))*(1-L*.0045)}}
 else{if(f.think<=0){f.think=R(.5,.3);/* direct if raycast is clear, else A* */f.to=cast(f.x,f.y+.6,f.z,P.x,P.y+.6,P.z)?path(f.x,f.z,P.x,P.z):null}
@@ -1332,12 +1342,19 @@ s.x=nx;s.y=ny;s.z=nz;s.m.position.set(nx,ny,nz);s.m.rotation.y+=dt*30;
 for(const f of foes)if(s.l>0&&Math.hypot(f.x-nx,f.z-nz)<(f.boss?1.3:.7)&&Math.abs(ny-f.y-1.1)<(f.boss?2:1.1)){s.l=0;hurtFoe(f,1+(L/25|0),Math.atan2(s.vx,s.vz),3)}
 if(s.l<=0||ny<ground(nx,nz)){s.l=0;sc.remove(s.m)}}
 stars=stars.filter(s=>s.l>0);
-foes=foes.filter(f=>{if(f.hp>0)return true;burst(f.x,f.y+1,f.z,0xb06bff,30,.2);drop(f);score+=f.boss?500:100;earn(f.boss?150:15);daily().kills++;save();P.power=Math.min(100,P.power+10);return false});
+foes=foes.filter(f=>{if(f.hp>0)return true;burst(f.x,f.y+1,f.z,0xb06bff,30,.2);drop(f);score+=f.boss?500:100;if(mode!=='training'){earn(f.boss?150:15);daily().kills++;save()}P.power=Math.min(100,P.power+10);return false});
 pose(P,dt,moving);P.hurt<=0&&P.mats.forEach(m=>m.emissive.setHex(0));
 for(const q of parts){q.l-=dt;q.vy-=20*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;const g=ground(q.x,q.z)+.07;if(q.y<g){q.y=g;q.vy*=-.4;q.vx*=.7;q.vz*=.7}}
 parts=parts.filter(q=>q.l>0);
-if(P.hp<=0){P.hp=0;over=true;run=false;$('txt').innerHTML=`<b>HAAR GAYE!</b><br>Level ${L} &middot; Camp ${wave}/${CAMPS.length} &middot; Score ${score}`;$('go').textContent='PHIR SE';if(mode!=='story'){endEvent(`${mode==='hunt'?got+' gole':(evN-1)+' paar'}`);$('go').textContent='FIGHT'}else openMenu('play');return}
-if(mode==='hunt'){evT-=dt;if(evT<=0||!orbs.length){endEvent(got+' gole mile');return}}else if(mode!=='story'&&!foes.length){if(evN){earn(mode==='boss'?250:40*evN);P.hp=Math.min(100,P.hp+(mode==='boss'?60:30))}eventWave()}
+if(P.hp<=0){P.hp=0;over=true;run=false;$('txt').innerHTML=`<b>HAAR GAYE!</b><br>Level ${L} &middot; Camp ${wave}/${CAMPS.length} &middot; Score ${score}`;$('go').textContent='PHIR SE';if(mode!=='story'){const result=mode==='hunt'?`${got} gole`:mode==='br'?'Eliminated':mode==='training'?'Practice khatam':`${Math.max(0,evN-1)} round paar`;endEvent(result);$('go').textContent='FIGHT'}else openMenu('play');return}
+if(mode==='hunt'){evT-=dt;if(evT<=0||!orbs.length){endEvent(got+' gole mile');return}}
+else if(mode==='training'&&!foes.length){evT-=dt;if(evT<=0){evT=1;P.hp=100;eventWave()}}
+else if(mode!=='story'&&!foes.length){
+if(mode==='br'){earn(300);endEvent('Victory! sab bots hara diye');return}
+if(mode==='boss'&&evN>=3){earn(500);endEvent('Teenon boss hara diye');return}
+if(mode==='squad'&&evN>=3){earn(250);endEvent('3 rounds jeet gaye');return}
+if(evN){earn(mode==='boss'?250:mode==='squad'?75:40*evN);P.hp=Math.min(100,P.hp+(mode==='boss'?60:30))}
+eventWave()}
 if(mode==='story')CAMPS.forEach(([x,z],i)=>{if(camps[i]===0&&Math.hypot(P.x-x,P.z-z)<20)spawnCamp(i);
 if(camps[i]===1&&!foes.some(f=>f.camp===i)){camps[i]=2;wave++;campFx[i].visible=false;P.hp=100;score+=300;say('CAMP SAAF!')}});
 orbs=orbs.filter(o=>{o.rotation.y+=dt*3;if(Math.hypot(o.position.x-P.x,o.position.z-P.z)>1.2)return true;sc.remove(o);score+=50;got++;earn(mode==='hunt'?20:5);P.hp=Math.min(100,P.hp+8);burst(o.position.x,o.position.y,o.position.z,0xffd23a,12);snd(600,.2,.06,'sine');return false});
@@ -1361,6 +1378,7 @@ cam.position.set(cx+R(shake,-shake),Math.max(py+Math.sin(pi)*rad,ground(cx,cz)+1
 sun.position.set(px+12,py+24,pz+8);sun.target.position.set(px,py,pz);sun.target.updateMatrixWorld();moon.position.set(px-Math.sin(ya)*90-Math.cos(ya)*14,py+14,pz-Math.cos(ya)*90+Math.sin(ya)*14);dust.position.x=px;dust.position.z=pz;if(tm-mapT>.1){mapT=tm;drawMap()}
 if(P){sw.visible=P.atk>0&&P.atk<.2;sw.position.set(P.x,P.y+1.1,P.z);sw.rotation.y=P.a;slash.material.opacity=Math.max(0,P.atk*4);
 $('hp').style.width=P.hp+'%';$('info').textContent=mode==='story'?`Lv ${L} · Camp ${wave}/${CAMPS.length} · ₹${bank.coins}`:`${EVENTS[mode][0]} · ₹${bank.coins}`;$('timer').textContent=mode==='hunt'?Math.ceil(evT)+'s · '+got+' gole':'';$('sup').disabled=P.power<100;$('sup').textContent=P.power<100?'SUPER '+(P.power|0)+'%':'TOOFAN!'}
+const boss=foes.find(f=>f.boss);$('bossbar').hidden=!boss;if(boss){$('bossname').textContent=boss.title||'BOSS';$('bosshp').style.width=`${Math.max(0,boss.hp/boss.max*100)}%`}
 cam.updateMatrixWorld();if(fx['Planar reflection']&&(!P||Math.hypot(P.x,P.z)<30))renderReflection();composer.render()})();
 })();
 </script>
