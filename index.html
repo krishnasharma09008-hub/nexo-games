@@ -10,8 +10,10 @@
   <link rel="preload" href="styles.css" as="style">
   <link rel="stylesheet" href="styles.css">
   <script src="supabase-config.js" defer></script>
+  <script src="ads-config.js" defer></script>
   <script src="games.js" defer></script>
   <script src="sound.js" defer></script>
+  <script src="monetization.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="jarvis.js" defer></script>
 </head>
@@ -104,6 +106,10 @@
       <div class="recent-grid" id="recent-games"></div>
     </section>
 
+    <aside class="ad-slot ad-slot--leaderboard" aria-label="Advertisement" data-ad-slot="nexo-home-leaderboard">
+      <span>ADVERTISEMENT</span>
+    </aside>
+
     <section class="section library-section shell" id="library" aria-labelledby="library-title">
       <div class="section-heading library-heading">
         <div>
@@ -139,6 +145,10 @@
         <button class="button button-secondary" id="reset-filters" type="button">RESET FILTERS</button>
       </div>
     </section>
+
+    <aside class="ad-slot ad-slot--rect" aria-label="Advertisement" data-ad-slot="nexo-library">
+      <span>ADVERTISEMENT</span>
+    </aside>
 
     <section class="about-section shell" id="about" aria-labelledby="about-title">
       <div class="about-panel">
@@ -179,7 +189,7 @@
     </div>
     <div class="shell footer-bottom">
       <span>© 2026 NEXO GAMES. BUILT FOR PLAYERS.</span>
-      <div><a href="#about">ABOUT</a><a href="#contact">CONTACT</a><a href="#library">GAME LIBRARY</a><a href="https://github.com/krishnasharma09008-hub/nexo-games" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div>
+      <div><a href="#about">ABOUT</a><a href="#contact">CONTACT</a><a href="#library">GAME LIBRARY</a><a href="privacy.html">PRIVACY</a><a href="terms.html">TERMS</a><a href="https://github.com/krishnasharma09008-hub/nexo-games" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div>
     </div>
   </footer>
 

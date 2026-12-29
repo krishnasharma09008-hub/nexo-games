@@ -582,6 +582,33 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .library-meta p, .library-meta span { margin: 0; color: #888da8; font-size: .65rem; font-weight: 750; letter-spacing: .08em; }
 .library-meta span i { margin-left: 5px; color: var(--cyan); font-style: normal; }
 .library-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+.ad-slot {
+  position: relative;
+  display: none;
+  place-items: center;
+  margin: 28px auto;
+  border: 1px solid rgba(156, 169, 218, .13);
+  border-radius: 10px;
+  color: #747d9c;
+  background: rgba(10, 12, 30, .42);
+  overflow: hidden;
+}
+.ad-slot.is-active {
+  display: grid;
+  min-height: 90px;
+}
+.ad-slot.is-active::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 20%, rgba(153, 104, 255, .035) 45%, transparent 70%);
+  content: "";
+  pointer-events: none;
+}
+.ad-slot--leaderboard { width: min(728px, 100%); }
+.ad-slot--rect { width: min(300px, 100%); }
+.ad-slot--rect.is-active { min-height: 250px; }
+.ad-slot > span { position: relative; z-index: 1; font-size: .54rem; font-weight: 850; letter-spacing: .16em; }
 .game-card--library .game-card__art { height: 168px; }
 .game-card--library .game-card__body { min-height: 166px; padding: 15px; }
 .game-card--library .game-card__title { font-size: 1.08rem; }
@@ -962,6 +989,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .jarvis-send { color: white; border-color: rgba(181, 127, 255, .52); background: linear-gradient(135deg, #8235d5, #515bc7); }
 .jarvis-send:disabled { opacity: .42; cursor: wait; }
 .jarvis-disclaimer { margin: 8px 15px 12px; color: #777d98; font-size: .58rem; line-height: 1.45; text-align: center; }
+
+.legal-page { min-height: 100dvh; padding-block: 54px; }
+.legal-panel { margin-top: 18px; padding: clamp(24px, 5vw, 44px); border: 1px solid rgba(170, 143, 229, .18); border-radius: 18px; background: rgba(12, 14, 33, .86); box-shadow: 0 22px 60px rgba(0,0,0,.25); }
+.legal-panel h1 { margin: 8px 0 4px; font-size: clamp(2rem, 6vw, 3.2rem); }
+.legal-panel h2 { margin: 24px 0 8px; font-size: 1.05rem; }
+.legal-panel p { max-width: 760px; color: #b1b4c8; }
+.legal-panel a { color: #b9a1ff; }
 
 @media (max-width: 700px) {
   .account-button { min-height: 36px; margin-left: 0; padding-inline: 9px; font-size: .58rem; }
