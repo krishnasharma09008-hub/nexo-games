@@ -143,7 +143,7 @@ window.matchMedia('(min-width: 701px)').addEventListener('change', (event) => {
   if (event.matches) closeNavigation();
 });
 
-const observedSections = ['home', 'featured', 'library', 'about'].map(byId);
+const observedSections = ['home', 'featured', 'library', 'about', 'contact'].map(byId);
 if ('IntersectionObserver' in window) {
   const sectionObserver = new IntersectionObserver((entries) => {
     const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];

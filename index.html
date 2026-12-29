@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="supabase-config.js" defer></script>
   <script src="games.js" defer></script>
+  <script src="sound.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="jarvis.js" defer></script>
 </head>
@@ -34,8 +35,13 @@
         <a class="nav-link" href="#featured">Featured</a>
         <a class="nav-link" href="#library">Games</a>
         <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
       </nav>
       <a class="header-cta" href="#library"><span class="status-dot"></span> PLAY NOW <span aria-hidden="true">↗</span></a>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn ambient game sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"></path><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path><path class="sound-mute-mark" d="m16 9 5 6m0-6-5 6"></path></svg>
+        <span class="sound-label">SOUND OFF</span>
+      </button>
       <button class="account-button" id="account-button" type="button" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.5 3.2-5.3 7.5-5.3s6.8 1.8 7.5 5.3"></path></svg>
         <span class="account-label">SIGN IN</span>
@@ -46,11 +52,11 @@
   <main id="main">
     <section class="hero shell" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT ADVENTURE STARTS HERE</p>
-        <h1 id="hero-title">ENTER THE<br><span class="gradient-text">NEXT LEVEL.</span></h1>
+        <p class="eyebrow"><span class="eyebrow-line"></span> PLAY BEYOND LIMITS</p>
+        <h1 id="hero-title">NEXO<br><span class="gradient-text">GAMES.</span></h1>
         <p class="hero-description">Discover new worlds, sharpen your skills, and play beyond the ordinary. Your next favorite game is one click away.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#library"><span aria-hidden="true">▸</span> EXPLORE GAMES <span class="button-arrow" aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="#library"><span aria-hidden="true">▸</span> PLAY NOW <span class="button-arrow" aria-hidden="true">→</span></a>
           <a class="button button-quiet" href="#featured">View featured <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-stats" aria-label="Platform highlights">
@@ -148,6 +154,19 @@
         </div>
       </div>
     </section>
+
+    <section class="contact-section shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line eyebrow-line--cyan"></span> PLAYER SUPPORT</p>
+          <h2 id="contact-title">LET’S BUILD THE <span class="gradient-text">NEXT LEVEL.</span></h2>
+          <p>Have an idea, found an issue, or want to share feedback? Reach the NEXO GAMES team on GitHub.</p>
+        </div>
+        <a class="button button-secondary contact-link" href="https://github.com/krishnasharma09008-hub/nexo-games/issues" target="_blank" rel="noopener noreferrer">
+          CONTACT THE TEAM <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -155,12 +174,12 @@
       <a class="brand footer-brand" href="#home" aria-label="NEXO GAMES home">
         <img class="brand-image" src="assets/nexo-logo.svg" alt="NEXO GAMES">
       </a>
-      <p class="footer-motto">PLAY <span>·</span> EXPLORE <span>·</span> UNLEASH</p>
+      <p class="footer-motto">PLAY BEYOND LIMITS</p>
       <a class="footer-top" href="#home" aria-label="Back to top">↑</a>
     </div>
     <div class="shell footer-bottom">
       <span>© 2026 NEXO GAMES. BUILT FOR PLAYERS.</span>
-      <div><a href="#about">ABOUT</a><a href="#library">GAME LIBRARY</a><a href="https://github.com/krishnasharma09008-hub/nexo-games" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div>
+      <div><a href="#about">ABOUT</a><a href="#contact">CONTACT</a><a href="#library">GAME LIBRARY</a><a href="https://github.com/krishnasharma09008-hub/nexo-games" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div>
     </div>
   </footer>
 
