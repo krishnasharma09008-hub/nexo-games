@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title description">
+  <title id="title">NEXO GAMES</title>
+  <desc id="description">A crowned N monogram in neon purple and cyan beside the NEXO GAMES wordmark.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#11102b"/>
+      <stop offset=".52" stop-color="#090b1d"/>
+      <stop offset="1" stop-color="#071624"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ee72ff"/>
+      <stop offset=".48" stop-color="#a43dff"/>
+      <stop offset="1" stop-color="#40e7ff"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".56" stop-color="#e7d9ff"/>
+      <stop offset="1" stop-color="#bd8aff"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#a636ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#a636ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-.6" y="-.6" width="2.2" height="2.2">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#a9a4ff" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="560" rx="38" fill="url(#background)"/>
+  <rect width="1200" height="560" rx="38" fill="url(#grid)"/>
+  <ellipse cx="288" cy="275" rx="270" ry="265" fill="url(#halo)"/>
+  <ellipse cx="855" cy="265" rx="390" ry="250" fill="url(#halo)" opacity=".55"/>
+  <rect x="2" y="2" width="1196" height="556" rx="36" fill="none" stroke="#a888ff" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M44 102h195m-195 356h195m722-356h195m-195 356h195" fill="none" stroke="url(#neon)" stroke-opacity=".45" stroke-width="2"/>
+  <circle cx="238" cy="102" r="4" fill="#54e9ff"/>
+  <circle cx="962" cy="458" r="4" fill="#d577ff"/>
+  <g transform="translate(282 278)">
+    <circle r="186" fill="#0c1027" fill-opacity=".72" stroke="url(#neon)" stroke-opacity=".55" stroke-width="2"/>
+    <circle r="165" fill="none" stroke="#9e68ff" stroke-opacity=".19" stroke-width="2"/>
+    <ellipse rx="201" ry="94" fill="none" stroke="url(#neon)" stroke-opacity=".56" stroke-width="3" transform="rotate(-33)"/>
+    <path d="M-145-95 0-179 145-95V95L0 179-145 95Z" fill="#10132e" stroke="url(#neon)" stroke-width="4"/>
+    <path d="M-74 82V-83L77 83V-82" fill="none" stroke="url(#neon)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M-74 82V-83L77 83V-82" fill="none" stroke="url(#neon)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m-48-111 48-40 48 40-14 3-34-22-34 22Z" fill="#f3cfff"/>
+    <path d="m-39-108-8-27 21 15m58 12 8-27-21 15" fill="none" stroke="#d56dff" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+    <circle cx="0" cy="-157" r="7" fill="#60edff"/>
+    <path d="M-187 2h30m-15-15v30m319-15h18" stroke="#75eaff" stroke-linecap="round" stroke-width="4"/>
+  </g>
+  <g fill="#e8d8ff">
+    <path d="m494 119 6 14 15 1-12 9 4 15-13-8-12 8 4-15-12-9 15-1Z"/>
+    <circle cx="1070" cy="178" r="3"/>
+    <circle cx="1030" cy="380" r="2.5"/>
+    <circle cx="515" cy="422" r="2.5"/>
+  </g>
+  <path d="M520 178h532" stroke="#c7a6ff" stroke-opacity=".34"/>
+  <text x="520" y="286" fill="url(#wordmark)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="118" font-weight="900" letter-spacing="3">NEXO</text>
+  <text x="528" y="370" fill="url(#neon)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="65" font-weight="850" letter-spacing="17">GAMES</text>
+  <path d="M528 400h418" stroke="url(#neon)" stroke-opacity=".63" stroke-width="2"/>
+  <circle cx="528" cy="400" r="4" fill="#a945ff"/>
+  <circle cx="946" cy="400" r="4" fill="#39e5ff"/>
+  <text x="529" y="449" fill="#aab0ce" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" letter-spacing="8">PLAY  ·  EXPLORE  ·  UNLEASH</text>
+</svg>

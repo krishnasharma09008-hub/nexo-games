@@ -125,15 +125,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   gap: 10px;
   text-decoration: none;
 }
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  color: #b450ff;
-  filter: drop-shadow(0 0 11px rgba(170, 61, 255, .65));
-}
-.brand-type { display: grid; line-height: 1; letter-spacing: .12em; }
-.brand-type strong { font-size: 1.1rem; font-weight: 900; }
-.brand-type span { margin-top: 5px; color: #bd65ff; font-size: .64rem; font-weight: 850; letter-spacing: .31em; }
+.brand-image { display: block; width: 154px; height: 72px; object-fit: contain; }
 .primary-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
 .nav-link {
   position: relative;
@@ -569,8 +561,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .site-footer { border-top: 1px solid rgba(162, 137, 231, .17); background: rgba(7, 8, 22, .76); }
 .footer-main { display: flex; min-height: 96px; align-items: center; justify-content: space-between; gap: 20px; }
-.footer-brand .brand-mark { width: 34px; height: 34px; }
-.footer-brand .brand-type strong { font-size: .98rem; }
+.footer-brand .brand-image { width: 148px; height: 69px; }
 .footer-motto { margin: 0; color: #a4a5bc; font-size: .7rem; font-style: italic; letter-spacing: .08em; }
 .footer-motto span { padding-inline: 6px; color: var(--purple-bright); }
 .footer-top { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid rgba(180, 118, 255, .38); border-radius: 50%; color: #d9b8ff; background: rgba(105, 53, 162, .14); font-size: 1.2rem; text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
@@ -602,8 +593,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media (max-width: 700px) {
   .shell { width: min(var(--shell), calc(100% - 36px)); }
   .header-inner { position: relative; min-height: 69px; }
-  .brand-mark { width: 35px; height: 35px; }
-  .brand-type strong { font-size: 1rem; }
+  .brand-image { width: 138px; height: 64px; }
   .header-cta { min-height: 36px; margin-left: auto; padding-inline: 11px; font-size: .62rem; }
   .nav-toggle {
     display: flex;
@@ -671,6 +661,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 @media (max-width: 480px) {
   .shell { width: calc(100% - 30px); }
+  .header-cta { display: none; }
+  .brand-image { width: 116px; height: 54px; }
   .hero { padding-top: 49px; }
   .hero h1 { font-size: clamp(3rem, 13.5vw, 4.35rem); }
   .eyebrow { font-size: .58rem; letter-spacing: .15em; }
