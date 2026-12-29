@@ -810,6 +810,18 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .auth-form input:disabled { opacity: .53; cursor: not-allowed; }
 .auth-submit { width: 100%; margin-top: 9px; }
 .auth-submit:disabled { opacity: .46; cursor: not-allowed; transform: none; box-shadow: none; }
+.auth-social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.auth-social[hidden] { display: none; }
+.auth-divider { display: flex; grid-column: 1 / -1; align-items: center; gap: 10px; margin: 0 0 2px; color: #777d98; font-size: .56rem; font-weight: 850; letter-spacing: .1em; }
+.auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: rgba(165, 151, 218, .16); content: ""; }
+.auth-provider { display: flex; min-height: 42px; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; border: 1px solid rgba(159, 150, 203, .2); border-radius: 9px; color: #e6e9ff; background: rgba(11, 13, 30, .88); cursor: pointer; font-size: .55rem; font-weight: 850; letter-spacing: .04em; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.auth-provider:hover { transform: translateY(-2px); border-color: rgba(145, 177, 255, .54); background: rgba(39, 43, 76, .9); }
+.auth-provider:disabled { opacity: .46; cursor: not-allowed; transform: none; }
+.auth-provider-icon { display: grid; width: 20px; height: 20px; flex: 0 0 auto; place-items: center; border-radius: 6px; color: white; background: rgba(255,255,255,.1); font-size: .78rem; font-weight: 950; }
+.auth-provider--google .auth-provider-icon { color: #8db4ff; }
+.auth-provider--facebook .auth-provider-icon { background: #315eb7; }
+.auth-provider--twitter .auth-provider-icon { background: #121212; }
+.auth-social > p { grid-column: 1 / -1; margin: 0; color: #777d98; font-size: .62rem; line-height: 1.4; text-align: center; }
 .auth-signed-in { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 13px; border: 1px solid rgba(107, 221, 185, .2); border-radius: 11px; background: rgba(45, 136, 113, .09); }
 .auth-signed-in[hidden] { display: none; }
 .auth-signed-in > span:nth-child(2) { min-width: 0; flex: 1; overflow-wrap: anywhere; color: #d9e8e4; font-size: .81rem; }

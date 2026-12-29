@@ -4,6 +4,8 @@
   const accountLabel = accountButton.querySelector('.account-label');
   const authDialog = document.getElementById('auth-dialog');
   const authForm = document.getElementById('auth-form');
+  const authSocial = document.getElementById('auth-social');
+  const oauthButtons = [...document.querySelectorAll('[data-oauth-provider]')];
   const authEmail = document.getElementById('auth-email-input');
   const authPassword = document.getElementById('auth-password-input');
   const authSubmit = document.getElementById('auth-submit');
@@ -125,11 +127,13 @@
     jarvisLauncher.setAttribute('aria-label', signedIn ? 'Open Jarvis AI assistant' : 'Sign in to unlock Jarvis AI');
     authConfigNote.hidden = configured;
     authForm.hidden = signedIn;
+    authSocial.hidden = signedIn;
     signedInPanel.hidden = !signedIn;
     authTablist.hidden = signedIn;
     authEmail.disabled = !configured || signedIn;
     authPassword.disabled = !configured || signedIn;
     authSubmit.disabled = !configured || signedIn;
+    oauthButtons.forEach((button) => { button.disabled = !configured || signedIn; });
     userEmail.textContent = signedIn ? currentUser.email || 'Signed in' : '';
   }
 
@@ -166,6 +170,68 @@
     showMessage('', '');
   }
 
+  function oauthCallbackParams() {
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
+    const query = new URLSearchParams(window.location.search);
+    if (fragment.has('access_token') || fragment.has('error') || fragment.has('error_description')) return fragment;
+    if (query.has('error') || query.has('error_description')) return query;
+    return null;
+  }
+
+  async function restoreOAuthCallback() {
+    const params = oauthCallbackParams();
+    if (!params) return false;
+    window.history.replaceState(null, '', window.location.pathname);
+    const oauthError = params.get('error_description') || params.get('error');
+    if (oauthError) {
+      openDialog();
+      showMessage('Social sign-in was not completed. Try again or use email and password.', 'error');
+      return true;
+    }
+
+    const accessToken = params.get('access_token');
+    const refreshToken = params.get('refresh_token');
+    if (!accessToken || !refreshToken) {
+      openDialog();
+      showMessage('Social sign-in did not return a complete session. Please try again.', 'error');
+      return true;
+    }
+    try {
+      const sessionValue = {
+        access_token: accessToken,
+        refresh_token: refreshToken,
+        expires_in: Number(params.get('expires_in')) || 3600
+      };
+      storeSession(sessionValue);
+      currentUser = await authRequest('/auth/v1/user', { accessToken });
+      renderAccount();
+      window.dispatchEvent(new CustomEvent('nexo-auth-changed', { detail: { user: currentUser } }));
+      if (authDialog.open) authDialog.close();
+    } catch (error) {
+      clearSession();
+      openDialog();
+      showMessage(error.message || 'Social sign-in could not be completed. Please try again.', 'error');
+    }
+    return true;
+  }
+
+  function startOAuth(provider) {
+    if (!configured) {
+      showMessage('The site owner has not connected the Supabase account service yet.', 'error');
+      return;
+    }
+    const redirectTo = new URL(window.location.href);
+    redirectTo.hash = '';
+    redirectTo.search = '';
+    const authorizeUrl = new URL('/auth/v1/authorize', projectUrl);
+    authorizeUrl.searchParams.set('provider', provider);
+    authorizeUrl.searchParams.set('redirect_to', redirectTo.toString());
+    authorizeUrl.searchParams.set('flow_type', 'implicit');
+    oauthButtons.forEach((button) => { button.disabled = true; });
+    showMessage('Connecting to your provider…');
+    window.location.assign(authorizeUrl.toString());
+  }
+
   async function getValidSession() {
     if (!session) throw new Error('Sign in to use Jarvis.');
     if (session.expires_at > Date.now() + 60_000) return session;
@@ -199,6 +265,9 @@
     setMode(tab.dataset.authMode);
     if (configured) showMessage('');
   }));
+  oauthButtons.forEach((button) => {
+    button.addEventListener('click', () => startOAuth(button.dataset.oauthProvider));
+  });
   document.querySelectorAll('[data-close-dialog="auth-dialog"]').forEach((button) => {
     button.addEventListener('click', () => authDialog.close());
   });
@@ -294,5 +363,7 @@
   });
   setMode('signin');
   renderAccount();
-  restoreSession();
+  restoreOAuthCallback().then((handled) => {
+    if (!handled) return restoreSession();
+  });
 })();

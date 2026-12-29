@@ -191,6 +191,19 @@
         <input id="auth-password-input" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
         <button class="button button-primary auth-submit" id="auth-submit" type="submit">SIGN IN <span aria-hidden="true">→</span></button>
       </form>
+      <div class="auth-social" id="auth-social">
+        <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+        <button class="auth-provider auth-provider--google" type="button" data-oauth-provider="google">
+          <span class="auth-provider-icon" aria-hidden="true">G</span> GOOGLE
+        </button>
+        <button class="auth-provider auth-provider--facebook" type="button" data-oauth-provider="facebook">
+          <span class="auth-provider-icon" aria-hidden="true">f</span> FACEBOOK
+        </button>
+        <button class="auth-provider auth-provider--twitter" type="button" data-oauth-provider="twitter">
+          <span class="auth-provider-icon" aria-hidden="true">𝕏</span> X / TWITTER
+        </button>
+        <p>New here? These options create your account automatically.</p>
+      </div>
       <div class="auth-signed-in" id="auth-signed-in" hidden>
         <span class="status-dot"></span><span id="auth-user-email"></span>
         <button class="button button-secondary" id="sign-out-button" type="button">SIGN OUT</button>
