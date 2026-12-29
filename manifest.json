@@ -1,0 +1,19 @@
+{
+  "name": "NEXO GAMES",
+  "short_name": "NEXO",
+  "description": "Free futuristic browser games. Play beyond limits.",
+  "start_url": "/nexo-games/",
+  "scope": "/nexo-games/",
+  "display": "standalone",
+  "background_color": "#070817",
+  "theme_color": "#070817",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/nexo-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
