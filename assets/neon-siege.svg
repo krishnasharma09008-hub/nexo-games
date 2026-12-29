@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Neon Siege</title>
+  <desc id="desc">A futuristic armored tank charges through a glowing neon arena.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08122b"/><stop offset=".58" stop-color="#282056"/><stop offset="1" stop-color="#100d25"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#23275b"/><stop offset="1" stop-color="#070b18"/></linearGradient>
+    <linearGradient id="armor" x2=".8" y2="1"><stop stop-color="#69f7ff"/><stop offset=".38" stop-color="#286c9c"/><stop offset="1" stop-color="#151a38"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#35eaff" stop-opacity=".7"/><stop offset="1" stop-color="#35eaff" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <rect width="1200" height="560" fill="url(#sky)"/>
+  <circle cx="850" cy="210" r="220" fill="url(#glow)" filter="url(#blur)"/>
+  <path d="M0 337 150 220l106 99 155-153 105 165 147-132 130 147 138-170 129 158 128-106 112 112v91H0Z" fill="#141b3c"/>
+  <path d="M0 355h1200v205H0Z" fill="url(#floor)"/>
+  <g fill="none" stroke="#27e5ff" opacity=".55">
+    <path d="M0 405h1200M0 464h1200M0 525h1200"/>
+    <path d="m600 355-270 205m270-205-130 205m130-205v205m0-205 130 205m-130-205 270 205"/>
+  </g>
+  <path d="M78 168h242M936 130h176" stroke="#b256ff" stroke-width="5" opacity=".75"/>
+  <g opacity=".8" fill="#36eaff"><circle cx="180" cy="168" r="7"/><circle cx="1040" cy="130" r="7"/><circle cx="400" cy="239" r="4"/><circle cx="732" cy="196" r="5"/></g>
+  <ellipse cx="604" cy="428" rx="270" ry="48" fill="#18cfff" opacity=".22" filter="url(#blur)"/>
+  <g stroke-linejoin="round">
+    <path d="M346 390q15-52 62-52h391q47 0 62 52l-29 56H369Z" fill="#10152e" stroke="#37e9ff" stroke-width="6"/>
+    <path d="M376 397h455l-18 25H394Z" fill="#2a345d" stroke="#96fbff" stroke-width="4"/>
+    <path d="m423 354 39-66q12-19 38-20h188q31 0 48 24l42 62Z" fill="url(#armor)" stroke="#82f7ff" stroke-width="6"/>
+    <path d="m490 283 28-37h147l32 37Z" fill="#111a39" stroke="#31dffa" stroke-width="5"/>
+    <path d="M596 244v-37q0-12 13-12h122q16 0 16 11v17H627v28Z" fill="#318bb2" stroke="#75f7ff" stroke-width="5"/>
+    <path d="M734 211h167v20H734Z" fill="#88fbff" stroke="#d3ffff" stroke-width="3"/>
+    <path d="M397 367h58l-15 29h-58Zm349-8h66l15 29h-68Z" fill="#7ef9ff"/>
+    <path d="M468 324h37l-11 13h-35Zm238-2h36l13 14h-36Z" fill="#f3fdff"/>
+    <path d="m490 350 22-20 22 20-22 20Zm220 0 22-20 22 20-22 20Z" fill="#36eaff" opacity=".7"/>
+    <path d="M380 411h425" stroke="#ff46ce" stroke-width="5" opacity=".8"/>
+    <g fill="#11182f" stroke="#6fefff" stroke-width="4">
+      <circle cx="435" cy="426" r="23"/><circle cx="496" cy="426" r="23"/><circle cx="557" cy="426" r="23"/><circle cx="618" cy="426" r="23"/><circle cx="679" cy="426" r="23"/><circle cx="740" cy="426" r="23"/>
+    </g>
+  </g>
+  <text x="54" y="506" fill="#dffcff" font-family="system-ui,sans-serif" font-size="26" font-weight="800" letter-spacing="7">NEON SIEGE</text>
+</svg>

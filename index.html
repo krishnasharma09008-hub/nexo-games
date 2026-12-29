@@ -24,9 +24,11 @@
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
     .game{background:linear-gradient(145deg,#171d31,#101522);border:1px solid #ffffff12;border-radius:18px;overflow:hidden;transition:.2s}
     .game:hover{transform:translateY(-4px);border-color:#8b5cf677}
-    .art{height:165px;display:grid;place-items:center;font-size:3rem;background:radial-gradient(circle at 50% 35%,#6d28d966,transparent 48%),linear-gradient(135deg,#20294b,#111323)}
-    .game:nth-child(2) .art{background:radial-gradient(circle at 50% 35%,#0891b266,transparent 48%),linear-gradient(135deg,#123347,#111323)}
-    .game:nth-child(3) .art{background:radial-gradient(circle at 50% 35%,#ea580c66,transparent 48%),linear-gradient(135deg,#3a251e,#111323)}
+    .art{height:165px;overflow:hidden;background:linear-gradient(135deg,#20294b,#111323)}
+    .art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+    .game:hover .art img{transform:scale(1.04)}
+    .game:nth-child(2) .art{background:linear-gradient(135deg,#123347,#111323)}
+    .game:nth-child(3) .art{display:grid;place-items:center;font-size:3rem;background:radial-gradient(circle at 50% 35%,#ea580c66,transparent 48%),linear-gradient(135deg,#3a251e,#111323)}
     .info{padding:17px}.info h3{margin:0 0 7px}.info p{margin:0;color:var(--muted);font-size:.9rem;min-height:42px}
     .play{display:inline-block;margin-top:15px;color:#c4b5fd;text-decoration:none;font-weight:750}
     .empty{border:1px dashed #ffffff35;border-radius:18px;padding:22px;color:var(--muted);margin-top:18px;line-height:1.6}
@@ -49,8 +51,8 @@
   <section class="section" id="games">
     <div class="section-head"><div><h2>Featured games</h2><p>Browser games ready to play.</p></div></div>
     <div class="grid">
-      <article class="game"><div class="art">🌐</div><div class="info"><h3>Neon Siege</h3><p>3D neon arena action — survive waves, dash and blast enemies.</p><a class="play" href="Neon_Siege_Stages_Tank_Skins.html" aria-label="Play Neon Siege">Play now →</a></div></article>
-      <article class="game"><div class="art">🥷</div><div class="info"><h3>Ninja Clash</h3><p>Fast ninja action in a colorful browser arcade game.</p><a class="play" href="Ninja%20Clash%20(1).html" aria-label="Play Ninja Clash">Play now →</a></div></article>
+      <article class="game"><div class="art"><img src="assets/neon-siege.svg" alt="Neon-lit armored tank in a futuristic arena"></div><div class="info"><h3>Neon Siege</h3><p>3D neon arena action — survive waves, dash and blast enemies.</p><a class="play" href="Neon_Siege_Stages_Tank_Skins.html" aria-label="Play Neon Siege">Play now →</a></div></article>
+      <article class="game"><div class="art"><img src="assets/ninja-clash.svg" alt="Ninja leaping across a moonlit Japanese forest"></div><div class="info"><h3>Ninja Clash</h3><p>Fast ninja action in a colorful browser arcade game.</p><a class="play" href="Ninja%20Clash%20(1).html" aria-label="Play Ninja Clash">Play now →</a></div></article>
       <article class="game"><div class="art">🏎️</div><div class="info"><h3>Coming Soon</h3><p>More games, more ways to play.</p><a class="play" href="#" aria-label="Coming soon">Coming soon →</a></div></article>
     </div>
   </section>
