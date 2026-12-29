@@ -26,6 +26,7 @@ const games = [
     glow: 'rgba(27, 180, 246, .27)'
   }
 ];
+window.NEXO_GAMES = Object.freeze(games.map((game) => Object.freeze({ ...game })));
 
 const byId = (id) => document.getElementById(id);
 const make = (tag, className, text) => {

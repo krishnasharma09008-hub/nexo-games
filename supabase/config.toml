@@ -1,0 +1,2 @@
+[functions.jarvis]
+verify_jwt = true

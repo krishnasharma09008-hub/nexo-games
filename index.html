@@ -9,7 +9,10 @@
   <title>NEXO GAMES — Enter the Next Level</title>
   <link rel="preload" href="styles.css" as="style">
   <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js" defer></script>
   <script src="games.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="jarvis.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,6 +36,10 @@
         <a class="nav-link" href="#about">About</a>
       </nav>
       <a class="header-cta" href="#library"><span class="status-dot"></span> PLAY NOW <span aria-hidden="true">↗</span></a>
+      <button class="account-button" id="account-button" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.5 3.2-5.3 7.5-5.3s6.8 1.8 7.5 5.3"></path></svg>
+        <span class="account-label">SIGN IN</span>
+      </button>
     </div>
   </header>
 
@@ -156,5 +163,70 @@
       <div><a href="#about">ABOUT</a><a href="#library">GAME LIBRARY</a><a href="https://github.com/krishnasharma09008-hub/nexo-games" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></div>
     </div>
   </footer>
+
+  <button class="jarvis-launcher" id="jarvis-launcher" type="button" aria-haspopup="dialog" aria-controls="jarvis-dialog">
+    <span class="jarvis-launcher-icon" aria-hidden="true">J</span>
+    <span class="jarvis-launcher-copy"><strong>JARVIS</strong><small>AI ASSISTANT</small></span>
+    <span class="jarvis-lock" id="jarvis-lock" aria-label="Account required">⌑</span>
+  </button>
+
+  <dialog class="app-dialog auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <div class="auth-panel">
+      <button class="dialog-close" type="button" data-close-dialog="auth-dialog" aria-label="Close sign in">×</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span> NEXO MEMBER ACCESS</p>
+      <h2 id="auth-title">Welcome <span class="gradient-text">back.</span></h2>
+      <p class="auth-intro">Sign in or create an account to unlock Jarvis.</p>
+      <div class="auth-config-note" id="auth-config-note" hidden>
+        <strong>Account service not connected yet.</strong>
+        <span>The site owner must configure Supabase before sign-up or sign-in can accept credentials. Nothing is stored in this browser.</span>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button type="button" role="tab" data-auth-mode="signin" aria-selected="true">SIGN IN</button>
+        <button type="button" role="tab" data-auth-mode="signup" aria-selected="false">CREATE ACCOUNT</button>
+      </div>
+      <form class="auth-form" id="auth-form">
+        <label for="auth-email-input">EMAIL ADDRESS</label>
+        <input id="auth-email-input" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="auth-password-input">PASSWORD</label>
+        <input id="auth-password-input" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <button class="button button-primary auth-submit" id="auth-submit" type="submit">SIGN IN <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="auth-signed-in" id="auth-signed-in" hidden>
+        <span class="status-dot"></span><span id="auth-user-email"></span>
+        <button class="button button-secondary" id="sign-out-button" type="button">SIGN OUT</button>
+      </div>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      <p class="auth-footnote">Your password is sent only to Supabase over HTTPS. Jarvis conversations are kept in this tab, not saved to your account.</p>
+    </div>
+  </dialog>
+
+  <dialog class="app-dialog jarvis-dialog" id="jarvis-dialog" aria-labelledby="jarvis-title">
+    <div class="jarvis-window">
+      <header class="jarvis-header">
+        <span class="jarvis-avatar" aria-hidden="true">J</span>
+        <div class="jarvis-heading"><h2 id="jarvis-title">JARVIS</h2><span><i></i> NEXO AI COMPANION</span></div>
+        <button class="jarvis-voice" id="jarvis-voice" type="button" aria-pressed="false" aria-label="Turn on spoken replies">VOICE OFF</button>
+        <button class="dialog-close" type="button" data-close-dialog="jarvis-dialog" aria-label="Close Jarvis">×</button>
+      </header>
+      <div class="jarvis-transcript" id="jarvis-transcript" role="log" aria-live="polite" aria-label="Jarvis conversation">
+        <article class="chat-message chat-message--assistant">
+          <span class="chat-avatar" aria-hidden="true">J</span>
+          <p>Hi! I’m Jarvis. Ask me about NEXO games, or ask me to open one. I’ll always ask you to confirm before opening a game.</p>
+        </article>
+        <div class="jarvis-prompts" id="jarvis-prompts">
+          <button type="button" data-prompt="What games can I play on NEXO?">What can I play?</button>
+          <button type="button" data-prompt="Open Ninja Clash">Open Ninja Clash</button>
+        </div>
+      </div>
+      <p class="jarvis-status" id="jarvis-status" role="status" aria-live="polite"></p>
+      <form class="jarvis-form" id="jarvis-form">
+        <button class="jarvis-mic" id="jarvis-mic" type="button" aria-label="Dictate a message" title="Dictate a message">⌁</button>
+        <label class="visually-hidden" for="jarvis-input">Message Jarvis</label>
+        <input id="jarvis-input" type="text" maxlength="1600" placeholder="Message Jarvis..." autocomplete="off" required>
+        <button class="jarvis-send" id="jarvis-send" type="submit" aria-label="Send message">➤</button>
+      </form>
+      <p class="jarvis-disclaimer">AI can make mistakes. Don’t send passwords or private information. AI provider usage may incur charges.</p>
+    </div>
+  </dialog>
 </body>
 </html>
