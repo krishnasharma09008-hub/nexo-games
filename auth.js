@@ -335,19 +335,28 @@
 
   async function askJarvis(messages) {
     const validSession = await getValidSession();
-    const response = await fetch(`${projectUrl}/functions/v1/jarvis`, {
-      method: 'POST',
-      headers: {
-        apikey: anonKey,
-        Authorization: `Bearer ${validSession.access_token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ messages }),
-      cache: 'no-store',
-      credentials: 'omit'
-    });
+    let response;
+    try {
+      response = await fetch(`${projectUrl}/functions/v1/jarvis`, {
+        method: 'POST',
+        headers: {
+          apikey: anonKey,
+          Authorization: `Bearer ${validSession.access_token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ messages }),
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: AbortSignal.timeout(25_000)
+      });
+    } catch {
+      throw new Error('Jarvis server se connection nahi hua. Supabase par Jarvis Edge Function deploy aur configure hona zaroori hai.');
+    }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error('Jarvis Edge Function abhi deploy nahi hai. Supabase setup complete hone ke baad chat chalegi.');
+      }
       const message = payload && typeof payload.error === 'string' ? payload.error : 'Jarvis could not answer right now.';
       throw new Error(message);
     }
