@@ -1,5 +1,7 @@
 const siteOrigin = 'https://krishnasharma09008-hub.github.io';
 const allowedOrigins = new Set([siteOrigin]);
+const DAILY_MESSAGE_LIMIT = 20;
+const GLOBAL_DAILY_MESSAGE_LIMIT = 100;
 
 const gameCatalog = {
   'ninja-clash': { title: 'Ninja Clash' },
@@ -48,9 +50,10 @@ Deno.serve(async (request: Request) => {
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   const openAiKey = Deno.env.get('OPENAI_API_KEY');
-  if (!supabaseUrl || !anonKey) {
-    console.error('Jarvis is missing Supabase runtime configuration.');
+  if (!supabaseUrl || !anonKey || !serviceRoleKey) {
+    console.error('Jarvis is missing Supabase runtime configuration or its private quota key.');
     return jsonResponse(origin, 503, { error: 'Jarvis authentication is not configured.' });
   }
   if (!openAiKey) {
@@ -102,6 +105,64 @@ Deno.serve(async (request: Request) => {
     return jsonResponse(origin, 503, { error: 'Jarvis could not verify your account. Try again shortly.' });
   }
   if (!userResponse.ok) return jsonResponse(origin, 401, { error: 'Your sign-in expired. Sign in again to use Jarvis.' });
+
+  let user: { id?: unknown };
+  try {
+    user = await userResponse.json();
+  } catch {
+    return jsonResponse(origin, 503, { error: 'Jarvis could not verify your account. Try again shortly.' });
+  }
+  if (typeof user.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(user.id)) {
+    return jsonResponse(origin, 401, { error: 'Your account could not be verified. Sign in again.' });
+  }
+
+  let quotaResponse: Response;
+  try {
+    quotaResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_jarvis_daily_quota`, {
+      method: 'POST',
+      headers: {
+        apikey: serviceRoleKey,
+        Authorization: `Bearer ${serviceRoleKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_user_id: user.id }),
+      signal: AbortSignal.timeout(8000)
+    });
+  } catch {
+    return jsonResponse(origin, 503, { error: 'Jarvis usage limits could not be checked. Try again shortly.' });
+  }
+  if (!quotaResponse.ok) {
+    console.error('Jarvis quota service returned status:', quotaResponse.status);
+    return jsonResponse(origin, 503, { error: 'Jarvis usage limits could not be checked. Try again shortly.' });
+  }
+  let quotaResult: unknown;
+  try {
+    quotaResult = await quotaResponse.json();
+  } catch {
+    return jsonResponse(origin, 503, { error: 'Jarvis usage limits could not be checked. Try again shortly.' });
+  }
+  if (quotaResult !== 'allowed' && quotaResult !== 'user_limit' && quotaResult !== 'global_limit') {
+    return jsonResponse(origin, 503, { error: 'Jarvis usage limits returned an invalid response.' });
+  }
+  if (quotaResult !== 'allowed') {
+    const now = new Date();
+    const secondsUntilUtcReset = Math.ceil(
+      (Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime()) / 1000
+    );
+    const error = quotaResult === 'user_limit'
+      ? `You have reached Jarvis’s limit of ${DAILY_MESSAGE_LIMIT} messages for today. Please try again tomorrow.`
+      : `Jarvis has reached its daily public limit of ${GLOBAL_DAILY_MESSAGE_LIMIT} messages. Please try again tomorrow.`;
+    return new Response(JSON.stringify({
+      error
+    }), {
+      status: 429,
+      headers: {
+        ...corsHeaders(origin),
+        'Content-Type': 'application/json; charset=utf-8',
+        'Retry-After': String(secondsUntilUtcReset)
+      }
+    });
+  }
 
   const systemPrompt = [
     'You are Jarvis, the friendly AI companion for NEXO GAMES.',
