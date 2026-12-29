@@ -1,5 +1,18 @@
 const games = [
   {
+    id: 'ninja-clash-open-world',
+    title: 'Ninja Clash: Open World',
+    description: 'Explore forests, mountains, rivers, villages, temples and a royal castle in a cinematic 3D adventure.',
+    category: 'action',
+    categoryLabel: 'Open-world adventure',
+    image: 'assets/ninja-clash.svg',
+    imageAlt: 'Ninja warrior in a cinematic open-world landscape',
+    href: 'Ninja%20Clash%20Open%20World.html',
+    featured: true,
+    recentRank: 3,
+    glow: 'rgba(170, 53, 242, .38)'
+  },
+  {
     id: 'ninja-clash',
     title: 'Ninja Clash',
     description: 'Become a legendary ninja. Fight, dodge, and survive in this fast-paced adventure.',
